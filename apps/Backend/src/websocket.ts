@@ -22,8 +22,8 @@ export function setUpWebSocket(server: Server) {
     const token = cookie
     ?.split("; ")
     .find((c) => c.startsWith("token="))
-    ?.slice(6);
-  
+    ?.split("=")[1];
+
     if (typeof token !== "string" || !token) {
       socket.write("HTTP/1.1 401 Unauthorized\r\n\r\n");
       socket.destroy();
