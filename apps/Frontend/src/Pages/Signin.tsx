@@ -1,42 +1,15 @@
 import { Navbar } from "@/components/Landing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { toast } from "@/components/ui/toast";
-import { api } from "@/lib/api";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
+import { useAuth } from "@/hooks/auth";
 
 const Signin = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const navigate = useNavigate();
-
-  const handleSignin = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    try {
-      const data = {
-        email,
-        password,
-      };
-
-      await api.post("/auth/signin", data);
-
-      toast.add({
-        title: "Signin successful!",
-        description: "Logged in Succssful.",
-        type: "success",
-      });
-      navigate("/dashboard");
-    } catch (error) {
-      console.error(error);
-      toast.add({
-        title: "Signin failed",
-        description: "Unable to signin. Please try again.",
-        type: "error",
-      });
-    }
-  };
+  const { handleSignin } = useAuth(email, password);
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">

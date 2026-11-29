@@ -1,45 +1,15 @@
 import { Navbar } from "@/components/Landing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { toast } from "@/components/ui/toast";
-import { api } from "@/lib/api";
+import { useAuth } from "@/hooks/auth";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 
 const Signup = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const navigate = useNavigate();
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    try {
-      const data = {
-        email,
-        password,
-      };
-
-      await api.post("/auth/signup", data);
-
-      toast.add({
-        title: "Signup successful!",
-        description: "Your account has been created.",
-        type: "success",
-      });
-
-      navigate("/signin");
-    } catch (error) {
-      console.log("Error during signup:", error);
-
-      toast.add({
-        title: "Signup failed",
-        description: "Unable to create your account. Please try again.",
-        type: "error",
-      });
-    }
-  };
+  const { handleSignUp } = useAuth(email, password);
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
@@ -53,7 +23,7 @@ const Signup = () => {
             </h1>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSignUp} className="space-y-4">
             <div className="space-y-3">
               <Input
                 placeholder="Email"
