@@ -43,7 +43,7 @@ const socialLinks: SocialLink[] = [
   },
   {
     name: "Portfolio",
-    href: "https://portfolio.dev",
+    href: "https://sevanth-dev.vercel.app/",
     icon: ({ className }) => (
       <svg
         className={className}
@@ -62,8 +62,8 @@ const socialLinks: SocialLink[] = [
     ),
   },
   {
-    name: "Twitter/X",
-    href: "https://x.com",
+    name: "X",
+    href: "https://x.com/GSevanth62827",
     icon: ({ className }) => (
       <svg
         className={className}
@@ -77,7 +77,7 @@ const socialLinks: SocialLink[] = [
   },
   {
     name: "Instagram",
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/sevanth_rao?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==",
     icon: ({ className }) => (
       <svg
         className={className}
@@ -108,22 +108,6 @@ export function Footer({ className }: FooterProps) {
             <p className="text-xs text-muted-foreground max-w-xs">
               Real-time Kanban and project management platform built for modern product teams.
             </p>
-          </div>
-
-          {/* Quick Nav Links */}
-          <div className="flex items-center gap-6 text-sm font-medium text-muted-foreground">
-            <a href="#how-it-works" className="hover:text-foreground transition-colors">
-              How It Works
-            </a>
-            <a href="#features" className="hover:text-foreground transition-colors">
-              Features
-            </a>
-            <Link to="/signin" className="hover:text-foreground transition-colors">
-              Sign In
-            </Link>
-            <Link to="/signup" className="hover:text-foreground transition-colors">
-              Sign Up
-            </Link>
           </div>
 
           {/* Social Links from Docs/BlockBoard.md: GitHub, Linkdin, PortFolio, Twitter/X, Instagram */}

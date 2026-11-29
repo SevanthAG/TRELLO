@@ -15,7 +15,7 @@ export function CtaSection({ className }: CtaSectionProps) {
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-6">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
-              Ready to bring clarity to your team's workflow?
+              Ready to bring <span className="bg-blue-300">clarity</span> to your team's workflow?
             </h2>
             <p className="text-base sm:text-lg text-muted-foreground">
               Start building, tracking, and shipping projects together seamlessly with BlockBoard.

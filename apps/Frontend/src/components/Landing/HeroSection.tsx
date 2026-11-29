@@ -20,7 +20,7 @@ export function HeroSection({ className }: HeroSectionProps) {
 
           {/* Main Headline from Docs/BlockBoard.md */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-foreground leading-[1.15]">
-            <span className="bg-emerald-300 rounded-2xl">Real-<span className="text-gray-700">Time</span></span> Kanban and Project Management <span className="bg-amber-950 rounded p-0.5 text-mauve-400">Platform</span>
+            <span className="bg-blue-400 rounded-2xl">Real-<span className="text-gray-700">Time </span></span> Kanban and Project Management <span className="bg-blue-400 rounded p-0.5 text-amber-50"> <span className="text-white">Plat</span><span className="text-yellow-300">form</span></span>
           </h1>
 
           {/* Action Buttons */}
