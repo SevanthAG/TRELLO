@@ -5,6 +5,7 @@ import Dashboard from "./Pages/Dashboard";
 import Setting from "./Pages/Setting";
 import Signin from "./Pages/Signin";
 import Signup from "./Pages/Signup";
+import Landing from "./Pages/Landing";
 import { BrowserRouter, Routes, Route } from "react-router";
 
 function App() {
@@ -12,7 +13,8 @@ function App() {
     <div>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Signin />} />
+          <Route path="/" element={<Landing />} />
+          <Route path="/landing" element={<Landing />} />
           <Route path="/signin" element={<Signin />} />
           <Route path="/signup" element={<Signup />} />
           <Route element={<ProtectedRoutes />}>
