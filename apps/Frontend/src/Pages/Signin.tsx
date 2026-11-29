@@ -1,3 +1,4 @@
+import { Navbar } from "@/components/Landing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
@@ -36,6 +37,9 @@ const Signin = () => {
     }
   };
   return (
+    <div>
+      <Navbar />
+
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-sm space-y-4">
         <h2 className="text-2xl font-bold text-center">SignIn</h2>
@@ -67,6 +71,7 @@ const Signin = () => {
           </p>
         </div>
       </div>
+    </div>
     </div>
   );
 };
