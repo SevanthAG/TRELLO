@@ -1,5 +1,4 @@
 import { Logo } from "./Logo";
-import { Link } from "react-router";
 import { cn } from "cn";
 
 interface SocialLink {
@@ -99,44 +98,31 @@ const currentYear = new Date().getFullYear();
 
 export function Footer({ className }: FooterProps) {
   return (
-    <footer className={cn("border-t border-border bg-card/60 backdrop-blur-sm", className)}>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          {/* Logo & Description */}
-          <div className="flex flex-col items-center md:items-start text-center md:text-left gap-2">
-            <Logo size="sm" />
-            <p className="text-xs text-muted-foreground max-w-xs">
-              Real-time Kanban and project management platform built for modern product teams.
-            </p>
-          </div>
-
-          {/* Social Links from Docs/BlockBoard.md: GitHub, Linkdin, PortFolio, Twitter/X, Instagram */}
-          <div className="flex items-center gap-4">
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  title={social.name}
-                  className="size-8 rounded-lg border border-border/60 bg-muted/50 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted hover:border-border transition-all"
-                >
-                  <Icon className="size-4" />
-                  <span className="sr-only">{social.name}</span>
-                </a>
-              );
-            })}
-          </div>
+    <footer className={cn("mt-auto border-t border-border/40 bg-card/40 backdrop-blur-sm", className)}>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+        {/* Left: Logo & Copyright */}
+        <div className="flex items-center gap-3">
+          <Logo size="sm" />
         </div>
 
-        {/* Bottom copyright */}
-        <div className="mt-8 pt-6 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {currentYear} BlockBoard. All rights reserved.</p>
-          <p className="flex items-center gap-1">
-            Built with React, Tailwind CSS & Shadcn UI
-          </p>
+        {/* Right: Social Links */}
+        <div className="flex items-center gap-2">
+          {socialLinks.map((social) => {
+            const Icon = social.icon;
+            return (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                title={social.name}
+                className="size-6 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              >
+                <Icon className="size-3.5" />
+                <span className="sr-only">{social.name}</span>
+              </a>
+            );
+          })}
         </div>
       </div>
     </footer>

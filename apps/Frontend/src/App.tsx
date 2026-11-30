@@ -19,6 +19,9 @@ function App() {
           <Route path="/signup" element={<Signup />} />
           <Route element={<ProtectedRoutes />}>
             <Route path="/dashboard" element={<Dashboard />} />
+
+            <Route path="/organization/:orgId/dashboard" element={<Dashboard />} />
+            
             <Route path="/organization/:orgId/settings" element={<Setting />} />
             <Route
               path="/organization/:orgId/board/:boardId"

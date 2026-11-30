@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import { cn } from "cn";
 
 interface LogoProps {
@@ -12,7 +11,6 @@ export function Logo({
   className,
   showText = true,
   size = "md",
-  asLink = true,
 }: LogoProps) {
   const sizeClasses = {
     sm: "gap-1.5",
@@ -67,14 +65,6 @@ export function Logo({
       )}
     </div>
   );
-
-  if (asLink) {
-    return (
-      <Link to="/" className="inline-flex items-center outline-none">
-        {content}
-      </Link>
-    );
-  }
 
   return content;
 }

@@ -1,4 +1,4 @@
-import { Navbar } from "@/components/Landing";
+import { Footer, Navbar } from "@/components/Landing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/auth";
@@ -67,6 +67,8 @@ const Signup = () => {
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 };

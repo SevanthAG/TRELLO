@@ -10,8 +10,8 @@ type Organization = {
 type Store = {
   organization: Organization[];
   addOrganization: (newOrg: Organization) => void;
+  setOrganization: (Organization: Organization[]) => void;
 };
-
 
 export const useOrganizationStore = create<Store>()((set, get) => ({
   organization: [],
@@ -19,4 +19,9 @@ export const useOrganizationStore = create<Store>()((set, get) => ({
     set((state) => ({
       organization: [...state.organization, newOrg],
     })),
+  setOrganization: (organization) => {
+    set(() => ({
+      organization,
+    }));
+  },
 }));

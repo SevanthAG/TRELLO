@@ -1,4 +1,4 @@
-import { Navbar } from "@/components/Landing";
+import { Footer, Navbar } from "@/components/Landing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
@@ -67,6 +67,8 @@ const Signin = () => {
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 };
