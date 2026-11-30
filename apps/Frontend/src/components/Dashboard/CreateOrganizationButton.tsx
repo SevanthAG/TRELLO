@@ -3,6 +3,8 @@ import {
   DialogClose,
   DialogContent,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "../ui/button";
@@ -15,7 +17,7 @@ import { useOrg } from "@/hooks/org";
 const CreateOrganizationButton = () => {
   const [orgName, setOrgName] = useState("");
   const [description, setDescription] = useState("");
-
+  const [open, setOpen] = useState(false);
   const {createOrganization} = useOrg();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -24,19 +26,19 @@ const CreateOrganizationButton = () => {
     if(success) {
       setOrgName("");
       setDescription("");
+      setOpen(false);
     }
   }
 
   return (
-    <div>
       <div className="flex gap-1.5">
         <div>
-          <Dialog>
+          <Dialog open = {open} onOpenChange={setOpen}>
             <DialogTrigger
               render={
                 <Button variant="outline">
                   <Plus />
-                  Create Organization
+                Create Organization / Team
                 </Button>
               }
             />
@@ -75,7 +77,6 @@ const CreateOrganizationButton = () => {
           </Dialog>
         </div>
       </div>
-    </div>
   );
 };
 
