@@ -16,40 +16,35 @@ const SelectOrganization = () => {
   const navigate = useNavigate();
 
   return (
-    <div>
-      <div className="flex justify-center">
-        <Select
-          value={orgId}
-          onValueChange={(newOrgId) => {
-            if (newOrgId) {
-              navigate(`/organization/${newOrgId}/dashboard`);
-            }
-          }}
-        >
-          <SelectTrigger className="w-80 text-2xl">
-            <SelectValue placeholder="Select Organization">
-              {
-                organization.find((org) => org.id === orgId)
-                  ?.name
-              }
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            {organization.length === 0 && (
-              <p className="text-md p-5 text-center">
-                No organizations — create one above
-              </p>
-            )}
-            <SelectGroup>
-              {organization.map((org) => (
-                <SelectItem key={org.id} value={org.id}>
-                  {org.name}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-      </div>
+    <div className="w-full sm:w-auto sm:flex-1 sm:max-w-md">
+      <Select
+        value={orgId}
+        onValueChange={(newOrgId) => {
+          if (newOrgId) {
+            navigate(`/organization/${newOrgId}/dashboard`);
+          }
+        }}
+      >
+        <SelectTrigger className="w-full h-11 rounded-xl border-border/80 bg-card/90 hover:bg-card px-3.5 text-sm sm:text-base font-medium shadow-xs transition-colors cursor-pointer">
+          <SelectValue placeholder="Select Organization">
+            {organization.find((org) => org.id === orgId)?.name}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectContent className="rounded-xl border-border/80">
+          {organization.length === 0 && (
+            <p className="text-sm p-4 text-center text-muted-foreground">
+              No organizations — create one above
+            </p>
+          )}
+          <SelectGroup>
+            {organization.map((org) => (
+              <SelectItem key={org.id} value={org.id} className="cursor-pointer rounded-lg">
+                {org.name}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
     </div>
   );
 };
