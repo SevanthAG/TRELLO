@@ -10,6 +10,7 @@ type Board = {
 type Store = {
   board: Board[];
   addBoard: (newBoard: Board) => void;
+  setBoard: (board: Board[]) => void;
 };
 
 export const useDashboardStore = create<Store>()((set, get) => ({
@@ -18,4 +19,9 @@ export const useDashboardStore = create<Store>()((set, get) => ({
     set((state) => ({
       board: [...state.board, newBoard],
     })),
+  setBoard: (board) => {
+    set(() => ({
+      board,
+    }));
+  },
 }));

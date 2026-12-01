@@ -2,9 +2,12 @@ import { toast } from "@/components/ui/toast";
 import { api } from "@/lib/api";
 import { useDashboardStore } from "@/Store/DashboardStore";
 import axios from "axios";
+import { useEffect } from "react";
+import { useParams } from "react-router";
 
 export const useBoard = () => {
-  const { addBoard } = useDashboardStore();
+  const { orgId } = useParams();
+  const { addBoard, setBoard } = useDashboardStore();
 
   const createBoard = async (title: string): Promise<Boolean> => {
     if (!title.trim()) {
@@ -16,7 +19,7 @@ export const useBoard = () => {
     }
 
     try {
-      const response = await api.post(`/board/${selectedOrganization}`, {
+      const response = await api.post(`/board/${orgId}`, {
         title: title,
       });
 
@@ -43,9 +46,20 @@ export const useBoard = () => {
     return false;
   };
 
-
-
-
+  useEffect(() => {
+    const getBoard = async () => {
+      try {
+        const response = await api.get(`/board/${orgId}`);
+        setBoard(response.data.boards);
+      } catch (err) {
+        toast.add({
+          title: "Failed to load boards",
+          type: "error",
+        });
+      }
+    };
+    getBoard();
+  }, [orgId]);
 
   return { createBoard };
 };

@@ -6,6 +6,8 @@ import { useOrganizationStore } from "@/Store/OrganizationStore";
 import { useOrg } from "@/hooks/org";
 import { useEffect } from "react";
 import SettingButton from "@/components/Dashboard/SettingButton";
+import CreateBoard from "@/components/Dashboard/CreateBoard";
+import ShowBoard from "@/components/Dashboard/ShowBoard";
 
 const Dashboard = () => {
   const { orgId } = useParams();
@@ -45,7 +47,9 @@ const Dashboard = () => {
           <SelectOrganization />
           <CreateOrganizationButton />
           <SettingButton />
+          <CreateBoard />
         </div>
+        <ShowBoard />
       </main>
       <Footer />
     </div>
