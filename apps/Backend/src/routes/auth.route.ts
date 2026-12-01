@@ -146,4 +146,13 @@ authRoute.get("/me", authmiddleware, async (req, res) => {
   }
 });
 
+authRoute.post("/logout", (req, res)=> {
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
+  });
+  return res.json({ message: "Logout successful" });
+});
+
 export default authRoute;

@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import SettingButton from "@/components/Dashboard/SettingButton";
 import CreateBoard from "@/components/Dashboard/CreateBoard";
 import ShowBoard from "@/components/Dashboard/ShowBoard";
+import LogoutButton from "@/components/LogoutButton";
 
 const Dashboard = () => {
   const { orgId } = useParams();
@@ -50,6 +51,7 @@ const Dashboard = () => {
           <CreateBoard />
         </div>
         <ShowBoard />
+        <LogoutButton />
       </main>
       <Footer />
     </div>
