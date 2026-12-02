@@ -34,13 +34,13 @@ const Dashboard = () => {
 
   if (organization.length === 0) {
     return (
-      <div className="relative min-h-screen flex flex-col bg-gradient-to-b from-background via-muted/25 to-muted/60 text-foreground antialiased selection:bg-primary/20 selection:text-foreground overflow-x-hidden">
+      <div className="relative min-h-screen flex flex-col bg-linear-to-b from-background via-muted/25 to-muted/60 text-foreground antialiased selection:bg-primary/20 selection:text-foreground overflow-x-hidden">
         <AmbientBackground />
 
         <Navbar />
 
         <main className="flex-1 flex items-center justify-center px-4 py-12">
-          <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-gradient-to-b from-card to-muted/40 p-8 sm:p-12 text-center shadow-xl max-w-lg w-full">
+          <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-linear-to- from-card to-muted/40 p-8 sm:p-12 text-center shadow-xl max-w-lg w-full">
             <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 flex flex-col items-center gap-4">
               <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
@@ -64,7 +64,7 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-gradient-to-b from-background via-muted/25 to-muted/60 text-foreground antialiased selection:bg-primary/20 selection:text-foreground overflow-x-hidden">
+    <div className="relative min-h-screen flex flex-col bg-linear-to-b from-background via-muted/25 to-muted/60 text-foreground antialiased selection:bg-primary/20 selection:text-foreground overflow-x-hidden">
       <AmbientBackground />
 
       <Navbar />

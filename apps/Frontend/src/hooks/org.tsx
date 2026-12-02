@@ -3,9 +3,12 @@ import { api } from "@/lib/api";
 import { useOrganizationStore } from "@/Store/OrganizationStore";
 import axios from "axios";
 import { useEffect } from "react";
+import { useParams } from "react-router";
 
 export const useOrg = () => {
-  const { addOrganization, setOrganization } = useOrganizationStore();
+  const { addOrganization, setOrganization, updateOrganization } =
+    useOrganizationStore();
+  const { orgId } = useParams();
 
   const createOrganization = async (
     orgName: string,
@@ -59,5 +62,51 @@ export const useOrg = () => {
     getOrganization();
   }, []);
 
-  return { createOrganization };
+  const handleUpdateOrganization = async (
+    orgName: string,
+    description: string,
+  ): Promise<boolean> => {
+    if (!orgName.trim() && !description.trim()) {
+      toast.add({
+        title: "At least one field is required",
+        type: "error",
+      });
+      return false;
+    }
+
+    try {
+      const response = await api.patch(`/organization/${orgId}`, {
+        orgName: orgName,
+        description: description
+      });
+
+      toast.add({
+        title: "Organization updated successfully",
+        type: "success",
+      });
+      updateOrganization(response.data.updatedOrganization);
+      return true;
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        if (err.response?.status === 403)
+          toast.add({
+            title: "Only ADMIN can update",
+            type: "error",
+          });
+        else if (err.response?.status === 404)
+          toast.add({
+            title: "Organization not found",
+            type: "error",
+          });
+        else
+          toast.add({
+            title: "Failed to update organization",
+            type: "error",
+          });
+      }
+    }
+    return false
+  };
+
+  return { createOrganization, handleUpdateOrganization };
 };

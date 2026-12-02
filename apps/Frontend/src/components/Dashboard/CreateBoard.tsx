@@ -34,7 +34,7 @@ const CreateBoard = () => {
           render={
             <Button
               size="lg"
-              className="w-full h-11 px-4 rounded-xl font-semibold shadow-sm hover:shadow-md transition-all cursor-pointer"
+              className="w-full h-11 px-4 rounded-xl font-semibold shadow-sm hover:shadow-md transition-all cursor-pointer bg-gray-400"
             >
               <Plus className="size-4" />
               Create Board
