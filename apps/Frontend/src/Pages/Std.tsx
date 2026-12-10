@@ -1,16 +1,5 @@
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
+
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { useParams } from "react-router";
 import {
   Table,
@@ -20,30 +9,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { api } from "@/lib/api";
-import { toast } from "@/components/ui/toast";
 
 
 const Setting = () => {
-  const { orgId } = useParams();
-
-  const [member, setMember] = useState<Member[]>([]);
-
-
-  useEffect(() => {
-    const getMembers = async () => {
-      try {
-        const response = await api.get(`/member/${orgId}`);
-        setMember(response.data.membership);
-      } catch (err) {
-        toast.add({
-          title: "Failed to load Members",
-          type: "error",
-        });
-      }
-    };
-    getMembers();
-  }, [orgId]);
 
   return (
     <div className="p-6 flex flex-col gap-5">

@@ -1,6 +1,7 @@
 import { Footer, Navbar } from "@/components/Landing";
 import LogoutButton from "@/components/LogoutButton";
 import { AddMemberButton } from "@/components/Setting/AddMemberButton";
+import DisplayMember from "@/components/Setting/DisplayMember";
 import UpdateOrgButton from "@/components/Setting/UpdateOrgButton";
 import { useOrg } from "@/hooks/org";
 import { useOrganizationStore } from "@/Store/OrganizationStore";
@@ -29,6 +30,7 @@ const Setting = () => {
       </div>
       <div>
         <AddMemberButton />
+        <DisplayMember />
       </div>
       <LogoutButton />
       <div>

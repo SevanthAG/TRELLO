@@ -2,6 +2,7 @@ import { toast } from "@/components/ui/toast";
 import { api } from "@/lib/api";
 import { useMemberStore } from "@/Store/MemberStore";
 import axios from "axios";
+import { useEffect } from "react";
 import { useParams } from "react-router";
 
 
@@ -18,7 +19,7 @@ type AddMemberInput = {
 
 export const useMember = () => {
   const { orgId } = useParams();
-  const { addMember } = useMemberStore();
+  const { addMember,setMembers } = useMemberStore();
 
   const Addmember = async ({email, role}:AddMemberInput): Promise<boolean>  => {
     if (!email.trim()) {
@@ -56,6 +57,21 @@ export const useMember = () => {
       return false;
     }
   };
+
+    useEffect(() => {
+    const getMembers = async () => {
+      try {
+        const response = await api.get(`/member/${orgId}`);
+        setMembers(response.data.membership);
+      } catch (err) {
+        toast.add({
+          title: "Failed to load Members",
+          type: "error",
+        });
+      }
+    };
+    getMembers();
+  }, [orgId]);
 
   return {Addmember}
 };
