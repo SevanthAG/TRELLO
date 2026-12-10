@@ -23,63 +23,12 @@ import {
 import { api } from "@/lib/api";
 import { toast } from "@/components/ui/toast";
 
-type Member = {
-  id: string;
-  email: string;
-  role: string;
-};
 
 const Setting = () => {
   const { orgId } = useParams();
 
-  const [email, setEmail] = useState("");
-  const [role, setRole] = useState("MEMBER");
-
   const [member, setMember] = useState<Member[]>([]);
 
-  const items = [
-    { label: "ADMIN", value: "ADMIN" },
-    { label: "MEMBER", value: "MEMBER" },
-  ];
-
-  const handleAddmember = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    try {
-      const data = {
-        email,
-        role,
-      };
-
-      if (!email.trim()) {
-        toast.add({
-          title: "Email Required",
-          type: "error",
-        });
-        return;
-      }
-
-      const response = await api.post(`/member/${orgId}`, data);
-      setMember((prev) => [...prev, response.data.member]);
-      toast.add({
-        title: "Member Added",
-        type: "success",
-      });
-      setEmail("");
-    } catch (err) {
-      if (axios.isAxiosError(err)) {
-        if (err.response?.status === 404)
-          toast.add({
-            title: "User not found — ask them to signup",
-            type: "error",
-          });
-        else if (err.response?.status === 409)
-          toast.add({ title: "Already a member", type: "error" });
-        else if (err.response?.status === 403)
-          toast.add({ title: "Only ADMIN can add", type: "error" });
-        else toast.add({ title: "Failed to add", type: "error" });
-      }
-    }
-  };
 
   useEffect(() => {
     const getMembers = async () => {
@@ -101,39 +50,6 @@ const Setting = () => {
       <h1>Organization Settings</h1>
 
       <h3>Add Members</h3>
-      <Card className="border rounded-md">
-        <form onSubmit={handleAddmember} className="flex gap-2">
-          <Input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter member email"
-          />
-          <Select
-            value={role}
-            onValueChange={(value) => {
-              if (value !== null) {
-                setRole(value);
-              }
-            }}
-          >
-            <SelectTrigger className="w-45">
-              <SelectValue placeholder="Role" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {items.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-
-          <Button type="submit">Add Member</Button>
-        </form>
-      </Card>
 
       <div>
         <p>Members Of organization</p>
