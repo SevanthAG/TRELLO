@@ -11,13 +11,19 @@ import { Label } from "../ui/label";
 import { Input } from "../ui/input";
 import { useState } from "react";
 import { useOrg } from "@/hooks/org";
+import { useParams } from "react-router";
+import { useOrganizationStore } from "@/Store/OrganizationStore";
 
 const UpdateOrgButton = () => {
   const [orgName, setOrgName] = useState("");
   const [description, setDescription] = useState("");
   const [open, setOpen] = useState(false);
+  const {orgId} = useParams();
+  const {organization} = useOrganizationStore();
 
   const {handleUpdateOrganization} = useOrg();
+
+  const org = organization.find((o)=> o.id === orgId)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -29,10 +35,18 @@ const UpdateOrgButton = () => {
     }
   };
 
+  const handleOnOpenChange = (next: boolean) => {
+    setOpen(next);
+    if(next) {
+      setOrgName(org?.name ?? "");
+      setDescription(org?.description ?? "");
+    }
+  }
+
   return (
     <div>
       <div>
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open} onOpenChange={handleOnOpenChange}>
           <DialogTrigger
             render={
               <Button variant="outline">
